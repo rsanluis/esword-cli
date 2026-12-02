@@ -99,4 +99,26 @@ class DateUtilsTest {
     void determineMonthAndDay_leapDay_isValid() {
         DateUtils.determineMonthAndDay(MonthDay.of(2, 29), Operation.ADD, 1);
     }
+
+    @Test
+    void wrapText_everyLineHasExactWidth() {
+               String text = "Act 14:17 Nevertheless he left not himself without witness, G267 in that he did "
+                + "good, and gave us rain from heaven, and fruitful seasons, filling our hearts with food and gladness.";
+        DateUtils.wrapText(text, 80).lines().forEach(line -> assertEquals(80, line.length()));
+    }
+
+    @Test
+    void wrapText_wordLongerThanWidth_isSplit() {
+        assertEquals("abcde\nfgh  ", DateUtils.wrapText("abcdefgh", 5));
+    }
+
+    @Test
+    void wrapText_keepsExistingNewlines() {
+        assertEquals("one  \ntwo  ", DateUtils.wrapText("one\ntwo", 5));
+    }
+
+    @Test
+    void wrapText_zeroWidth_throws() {
+        assertThrows(IllegalArgumentException.class, () -> DateUtils.wrapText("text", 0));
+    }
 }
